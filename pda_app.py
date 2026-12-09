@@ -361,9 +361,11 @@ if st.session_state.page == "Home":
     <h1 style="margin-bottom:0px; padding-bottom:0px;">
         ☄️ PLANETARY DEFENSE ANALYTICS
     </h1>
-    <h3 st.markdown(
-    "<h3 style='text-align:center;'>Explore. Predict. Protect Earth.</h3>
+    <h3 style="text-align:center;">
+        Explore. Predict. Protect Earth.
+    </h3>
     """, unsafe_allow_html=True)
+    
     st.markdown("""
     <p style="margin-top:5px; margin-bottom:5px; line-height:1.5;">
     An AI-powered platform to analyze asteroid properties,
