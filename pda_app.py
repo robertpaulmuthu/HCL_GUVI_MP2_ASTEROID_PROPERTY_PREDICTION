@@ -3,10 +3,15 @@ import streamlit as st
 import joblib
 import pandas as pd
 
-# Load trained ML models
+# Load trained ML models only when required
 
-diameter_model = joblib.load("diameter_best_pipeline_compressed.pkl")
-pha_model = joblib.load("pha_best_pipeline.pkl")
+@st.cache_resource
+def load_diameter_model():
+    return joblib.load("diameter_best_pipeline_compressed.pkl")
+
+@st.cache_resource
+def load_pha_model():
+    return joblib.load("pha_best_pipeline.pkl")
 
 # ----------------------------------
 # PAGE CONFIGURATION
@@ -542,6 +547,7 @@ elif st.session_state.page == "Diameter Prediction":
 
             try:
              
+                diameter_model = load_diameter_model()
                 prediction = diameter_model.predict(input_data)[0]
 
                 with st.container(border=True):
@@ -634,6 +640,7 @@ elif st.session_state.page == "PHA Classification":
             }])
 
             try:
+                pha_model = load_pha_model()
                 prediction = pha_model.predict(input_data)[0]
 
                 # Complete result inside one container
